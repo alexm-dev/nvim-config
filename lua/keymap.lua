@@ -17,7 +17,6 @@ map("n", "<leader>Q", "<CMD>q!<CR>", "Quit Force")
 
 -- File Browser
 map("n", "<leader>e", function() picker.explorer() end, "File Explorer")
-map("n", "<leader>o", "<CMD>Oil<CR>", "File Browser (Oil)")
 map("n", "<leader>f", function() picker.files() end, "Picker")
 
 -- Buffers
@@ -59,7 +58,7 @@ map("n", "<leader>lD", function() vim.diagnostic.jump({ count = 1, float = true 
 map("n", "<leader>lK", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Previous diagnostic")
 map("n", "<leader>ls", function() picker.lsp_symbols() end, "Workspace Symbols")
 map("n", "<leader>lS", function() picker.lsp_symbols({ tree = true }) end, "Document Symbols")
-map("n", "<leader>ld", function() picker.lsp_definitions() end, "Go to Definition")
+map("n", "<leader>gd", function() picker.lsp_definitions() end, "Go to Definition")
 map("n", "<leader>lr", function() picker.lsp_references() end, "References")
 map("n", "<leader>lm", function() picker.lsp_implementations() end, "Implementations")
 map("n", "<leader>li", function() picker.lsp_incoming_calls() end, "Incoming Calls")
@@ -99,6 +98,14 @@ map("n", "<leader>rn", function()
         print("Line Numbers: Hybrid")
     end
 end, "Toggle Relative Lines")
+
+map("v", "<leader>f", function() 
+    require("conform").format({
+	    lsp_format = "fallback",
+	    timeout_ms = 5000,
+	})
+	end,
+"Format selected lines" )
 
 require("which-key").add({
     { "<leader>l", group = "LSP" },
